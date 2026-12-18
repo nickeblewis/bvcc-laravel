@@ -29,6 +29,10 @@ To add a staff login (including the first administrator on a fresh server):
 php artisan bvcc:staff    # asks for name, email, role (default Admin) and password
 ```
 
+On a server that can't answer prompts, pass `--name`, `--email` and `--role`;
+it prints a password-reset link instead. Hosting on Laravel Cloud is in
+[docs/deploy.md](docs/deploy.md).
+
 Email: locally, everything the app sends goes to [Mailpit](https://mailpit.axllent.org),
 which `composer dev` starts when it is installed. Read it at http://localhost:8025
 (verification and password reset links work from there). To install it without sudo:

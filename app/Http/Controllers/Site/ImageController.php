@@ -4,17 +4,17 @@ namespace App\Http\Controllers\Site;
 
 use App\Http\Controllers\Controller;
 use App\Support\Present;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Storage;
-use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 /**
  * Serves uploaded photos resized to one of a few fixed widths as WebP, so
  * phones download a small file. The result is cached on disk the first
- * time it is asked for.
+ * time it is asked for. Works on a local disk or a bucket (docs/deploy.md).
  */
 class ImageController extends Controller
 {
-    public function __invoke(int $width, string $path): BinaryFileResponse
+    public function __invoke(int $width, string $path): Response
     {
         abort_unless(in_array($width, Present::IMAGE_WIDTHS, true), 404);
         abort_if(str_contains($path, '..') || str_starts_with($path, '_resized/'), 404);
@@ -33,7 +33,7 @@ class ImageController extends Controller
             $disk->put($cached, $webp);
         }
 
-        return response()->file($disk->path($cached), [
+        return response((string) $disk->get($cached), 200, [
             'Content-Type' => 'image/webp',
             'Cache-Control' => 'public, max-age=31536000, immutable',
         ]);
