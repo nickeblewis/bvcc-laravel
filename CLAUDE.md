@@ -91,15 +91,15 @@ The code is the spec. If the doc and code disagree, fix the doc.
 
 HeadForCode's company squad (`~/Code/CLAUDE.md`) works here like this:
 
-| Name | Role | Folders |
-| --- | --- | --- |
-| Priya | Tech lead (main session) | Plans and hands out work |
-| Grace | Backend developer | `app/` (services, Filament admin, controllers), `database/`, `routes/`, `config/` |
-| Oliver | Frontend developer | `resources/js/`, `resources/css/`, `resources/views/` |
-| Hannah | Tester | `tests/` |
-| James | Reviewer | Everything, read-only |
-| Ben | Docs writer | `docs/`, `README.md`, this file |
-| Sophie | SEO and content editor | `docs/seo.md`, the `Seo` each page declares, page copy and news |
+| Name   | Role                     | Folders                                                                           |
+| ------ | ------------------------ | --------------------------------------------------------------------------------- |
+| Priya  | Tech lead (main session) | Plans and hands out work                                                          |
+| Grace  | Backend developer        | `app/` (services, Filament admin, controllers), `database/`, `routes/`, `config/` |
+| Oliver | Frontend developer       | `resources/js/`, `resources/css/`, `resources/views/`                             |
+| Hannah | Tester                   | `tests/`                                                                          |
+| James  | Reviewer                 | Everything, read-only                                                             |
+| Ben    | Docs writer              | `docs/`, `README.md`, this file                                                   |
+| Sophie | SEO and content editor   | `docs/seo.md`, the `Seo` each page declares, page copy and news                   |
 
 ## Before you say it's done
 

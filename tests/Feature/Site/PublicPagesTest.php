@@ -10,7 +10,10 @@ use Inertia\Testing\AssertableInertia as Assert;
 
 // F-10 to F-20: the public pages (docs/spec.md).
 
-beforeEach(fn () => $this->seed(ClubSeeder::class));
+beforeEach(function () {
+    $this->seed(ClubSeeder::class);
+    $this->trips = upcomingTrips();
+});
 
 it('serves every public page', function (string $path, string $component) {
     $this->get($path)->assertOk()->assertInertia(fn (Assert $page) => $page->component("site/{$component}"));
@@ -123,11 +126,11 @@ it('serves the events calendar and single events as iCalendar', function () {
         ->assertHeader('Content-Type', 'text/calendar; charset=utf-8')
         ->assertSee('BEGIN:VCALENDAR')
         ->assertSee('SUMMARY:River Barle whitewater day trip')
-        ->assertSee('DTSTART;VALUE=DATE:20261121');
+        ->assertSee('DTSTART;VALUE=DATE:'.$this->trips['dartmoor']->starts_at->format('Ymd'));
 
-    $this->get('/events/barle-whitewater-day-trip-2026-10-24.ics')
+    $this->get("/events/{$this->trips['barle']->slug}.ics")
         ->assertOk()
-        ->assertSee('DTSTART:20261024T070000Z')
+        ->assertSee('DTSTART:'.$this->trips['barle']->starts_at->copy()->utc()->format('Ymd\\THis\\Z'))
         ->assertDontSee('Dartmoor');
 });
 
