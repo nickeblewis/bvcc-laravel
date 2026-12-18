@@ -209,9 +209,10 @@ Status: ☐ planned, 🔨 in progress, ✅ done (with date), ⏸ parked.
 7. ☐ Enter current members and memberships, or do F-57 first.
 8. ☐ Set up outgoing email (provider, verified `bvcc.org.uk` sender) and
    `SITE_PAYMENT_INSTRUCTIONS`.
-9. ☐ Hosting on Laravel Cloud or Forge: Postgres, a persistent disk or bucket
-   for uploads, the scheduler (expires memberships nightly), a queue worker and
-   the SSR process (`php artisan inertia:start-ssr`).
+9. 🔨 Hosting on Laravel Cloud: Postgres, a bucket for uploads, the scheduler
+   (expires memberships nightly) and the SSR process. A staging copy comes
+   first, with `APP_ENV=staging` so it stays out of search engines. Steps in
+   [deploy.md](deploy.md).
 10. ☐ Set `APP_ENV=production` and `APP_URL=https://bvcc.org.uk`. Until then
     every page tells search engines not to index it, on purpose.
 11. ☐ DNS cutover without breaking email to the role inboxes. Keep WordPress
@@ -247,17 +248,18 @@ Status: ☐ planned, 🔨 in progress, ✅ done (with date), ⏸ parked.
 
 Set these on the server. Don't commit secrets. Local defaults are in `.env.example`.
 
-| Variable                                                                              | Required       | Example                | Purpose                                                                                                                                              |
-| ------------------------------------------------------------------------------------- | -------------- | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `APP_ENV`                                                                             | Yes            | `production`           | Anything other than `production` makes every page `noindex` and `robots.txt` disallow all.                                                           |
-| `APP_URL`                                                                             | Yes            | `https://bvcc.org.uk`  | Canonical links, sitemap, structured data and links in email.                                                                                        |
-| `APP_KEY`                                                                             | Yes            | _(generated)_          | Encrypts sessions and members' emergency and medical details. Losing it loses that data: back it up.                                                 |
-| `DB_CONNECTION`, `DB_URL`                                                             | Yes            | `pgsql`                | Database. SQLite locally.                                                                                                                            |
-| `MAIL_MAILER` and its settings                                                        | Yes, for email | `resend`               | Reminders, cancellations, enquiries. Locally `smtp` to Mailpit on port 1025.                                                                         |
-| `MAIL_FROM_ADDRESS`, `MAIL_FROM_NAME`                                                 | Yes            | `noreply@bvcc.org.uk`  | Sender. Must be on a verified domain.                                                                                                                |
-| `SITE_PAYMENT_INSTRUCTIONS`                                                           | Recommended    | _(how to pay)_         | The line in payment reminder emails. The place for bank details; never shown on public pages.                                                        |
-| `SITE_EMAIL`, `SITE_BOOKINGS_EMAIL`, `SITE_MEMBERSHIPS_EMAIL`, `SITE_EQUIPMENT_EMAIL` | No             | `bookings@bvcc.org.uk` | Role inboxes; defaults in `config/site.php`.                                                                                                         |
-| `SITE_LEGACY_URL`                                                                     | No             | `https://bvcc.org.uk`  | Where `bvcc:import-wp` reads from. Point it at the old site's subdomain after cutover.                                                               |
-| `INERTIA_SSR_ENABLED`                                                                 | No             | `true`                 | Turn server-side rendering off. Pages still work, and meta tags and JSON-LD are still in the HTML, but body content is then rendered in the browser. |
-| `FILESYSTEM_DISK` and bucket settings                                                 | For uploads    | `s3`                   | Photos and documents use the `public` disk; it must survive deploys.                                                                                 |
-| `QUEUE_CONNECTION`                                                                    | No             | `database`             | Email is sent in the request at present, so a worker is only needed once mail is queued.                                                             |
+| Variable                                                                              | Required         | Example                | Purpose                                                                                                                                              |
+| ------------------------------------------------------------------------------------- | ---------------- | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `APP_ENV`                                                                             | Yes              | `production`           | Anything other than `production` makes every page `noindex` and `robots.txt` disallow all.                                                           |
+| `APP_URL`                                                                             | Yes              | `https://bvcc.org.uk`  | Canonical links, sitemap, structured data and links in email.                                                                                        |
+| `APP_KEY`                                                                             | Yes              | _(generated)_          | Encrypts sessions and members' emergency and medical details. Losing it loses that data: back it up.                                                 |
+| `DB_CONNECTION`, `DB_URL`                                                             | Yes              | `pgsql`                | Database. SQLite locally.                                                                                                                            |
+| `MAIL_MAILER` and its settings                                                        | Yes, for email   | `resend`               | Reminders, cancellations, enquiries. Locally `smtp` to Mailpit on port 1025.                                                                         |
+| `MAIL_FROM_ADDRESS`, `MAIL_FROM_NAME`                                                 | Yes              | `noreply@bvcc.org.uk`  | Sender. Must be on a verified domain.                                                                                                                |
+| `SITE_PAYMENT_INSTRUCTIONS`                                                           | Recommended      | _(how to pay)_         | The line in payment reminder emails. The place for bank details; never shown on public pages.                                                        |
+| `SITE_EMAIL`, `SITE_BOOKINGS_EMAIL`, `SITE_MEMBERSHIPS_EMAIL`, `SITE_EQUIPMENT_EMAIL` | No               | `bookings@bvcc.org.uk` | Role inboxes; defaults in `config/site.php`.                                                                                                         |
+| `SITE_LEGACY_URL`                                                                     | No               | `https://bvcc.org.uk`  | Where `bvcc:import-wp` reads from. Point it at the old site's subdomain after cutover.                                                               |
+| `INERTIA_SSR_ENABLED`                                                                 | No               | `true`                 | Turn server-side rendering off. Pages still work, and meta tags and JSON-LD are still in the HTML, but body content is then rendered in the browser. |
+| `FILESYSTEM_DISK` and bucket settings                                                 | For uploads      | `s3`                   | Photos and documents use the `public` disk; it must survive deploys.                                                                                 |
+| `PUBLIC_DISK_DRIVER`                                                                  | On Laravel Cloud | `s3`                   | Keeps photos and documents (the `public` disk) in the bucket, using the `AWS_*` settings. Default `local`. See [deploy.md](deploy.md).               |
+| `QUEUE_CONNECTION`                                                                    | No               | `database`             | Email is sent in the request at present, so a worker is only needed once mail is queued.                                                             |

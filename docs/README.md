@@ -10,6 +10,7 @@ code. Nothing in this folder is served by the app.
 | [members.md](members.md) | Member accounts: login, sign-up, forgotten password and the Member role (F-50 onwards), with the decisions and a change log.                                      |
 | [design.md](design.md)   | The water-inspired design system: palette, type, components, motion and the mobile rules.                                                                         |
 | [seo.md](seo.md)         | How the site is made easy to find, for search engines (SEO) and for AI assistants (AEO).                                                                          |
+| [deploy.md](deploy.md)   | Running the site on Laravel Cloud: what it needs, setting up staging, checking a deploy and going live.                                                           |
 
 ## How the pieces fit
 
