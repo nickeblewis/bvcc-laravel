@@ -10,7 +10,10 @@ use League\HTMLToMarkdown\HtmlConverter;
 
 // F-04 (SEO plumbing), F-21 (redirects), F-22 (sitemap, robots, llms.txt), F-23 (import). See docs/seo.md.
 
-beforeEach(fn () => $this->seed(ClubSeeder::class));
+beforeEach(function () {
+    $this->seed(ClubSeeder::class);
+    $this->trips = upcomingTrips();
+});
 
 /**
  * The JSON-LD graph printed in a page's HTML.
@@ -52,7 +55,7 @@ it('describes an event with its date, place, status and a price per band', funct
     $event = collect(jsonLd($this->get('/events/barle-whitewater-day-trip-2026-10-24')->getContent()))->firstWhere('@type', 'SportsEvent');
 
     expect($event['name'])->toBe('River Barle whitewater day trip')
-        ->and($event['startDate'])->toStartWith('2026-10-24T08:00:00')
+        ->and($event['startDate'])->toStartWith($this->trips['barle']->starts_at->format('Y-m-d\\TH:i:s'))
         ->and($event['eventStatus'])->toBe('https://schema.org/EventScheduled')
         ->and(collect($event['offers'])->pluck('price', 'name')->all())->toBe([
             'Non-member' => '15.00', 'Pay as you paddle' => '10.00', 'Monthly subscriber' => '0.00', 'Affiliate' => '10.00',
@@ -118,7 +121,7 @@ it('lists pages, disciplines, venues, news and upcoming events in the sitemap, b
         ->toContain(url('/paddle/whitewater'))
         ->toContain(url('/paddle/weekly-sessions'))
         ->toContain(url('/venues/aldershot-lido'))
-        ->toContain(url('/events/barle-whitewater-day-trip-2026-10-24'))
+        ->toContain(url("/events/{$this->trips['barle']->slug}"))
         ->toContain(url('/news/some-news'))
         ->not->toContain($old->slug)
         ->not->toContain($draft->slug)

@@ -86,3 +86,29 @@ The code is the spec. If the doc and code disagree, fix the doc.
   `/admin/login`. The admin needs a verified email, so staff logins you create
   must be marked verified (`markEmailAsVerified()`); `email_verified_at` is not
   fillable.
+
+## Squad
+
+HeadForCode's company squad (`~/Code/CLAUDE.md`) works here like this:
+
+| Name   | Role                     | Folders                                                                           |
+| ------ | ------------------------ | --------------------------------------------------------------------------------- |
+| Priya  | Tech lead (main session) | Plans and hands out work                                                          |
+| Grace  | Backend developer        | `app/` (services, Filament admin, controllers), `database/`, `routes/`, `config/` |
+| Oliver | Frontend developer       | `resources/js/`, `resources/css/`, `resources/views/`                             |
+| Hannah | Tester                   | `tests/`                                                                          |
+| James  | Reviewer                 | Everything, read-only                                                             |
+| Ben    | Docs writer              | `docs/`, `README.md`, this file                                                   |
+| Sophie | SEO and content editor   | `docs/seo.md`, the `Seo` each page declares, page copy and news                   |
+
+## Before you say it's done
+
+```bash
+composer test            # Pint, Larastan level 7, Pest
+npm run check            # front-end lint and format
+npm run types:check      # vue-tsc
+npm run build:ssr        # the browser and server bundles
+```
+
+For a page change, also look at it on a 360px phone, a 390px phone, desktop and
+dark mode: every tap target at least 44px, nothing scrolling sideways.
