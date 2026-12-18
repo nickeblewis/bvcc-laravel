@@ -28,11 +28,13 @@ yarn-error.log
 /.fleet
 /.idea
 /.nova
-/.vscode
+/.vscode/*
+!/.vscode/settings.json
 /.zed
 /.agents
 /.amp
-/.claude
+/.claude/settings.local.json
+/.claude/worktrees
 /.cursor
 /.factory
 /.grok
